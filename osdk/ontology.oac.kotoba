@@ -1,0 +1,108 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-8156
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.shoemakingplantschedulingcoordination.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-8156")
+  (:iri-base "https://itonami.cloud/ns/shoemaking-plant-scheduling-coordination#")
+
+  (class :shoemaking-plant-scheduling-coordination/ShoemakingCrew
+    (:extends [:kotoba/Resource])
+    (:implements [:shoemaking-plant-scheduling-coordination/DomainGovernedArtifact])
+    (:primary-key :shoemaking-plant-scheduling-coordination/entityId)
+    (:required [:shoemaking-plant-scheduling-coordination/entityId :shoemaking-plant-scheduling-coordination/crewName :shoemaking-plant-scheduling-coordination/lineCode :shoemaking-plant-scheduling-coordination/operatorCount :shoemaking-plant-scheduling-coordination/shiftStart :shoemaking-plant-scheduling-coordination/isActive])
+    (:invariant "A ShoemakingCrew must have at least one active MachineTaskRecord and cannot exceed the line's maximum operator capacity.")
+    (:meaning "governed-actor-crew"))
+
+  (class :shoemaking-plant-scheduling-coordination/MachineTaskRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:shoemaking-plant-scheduling-coordination/DomainGovernedArtifact])
+    (:primary-key :shoemaking-plant-scheduling-coordination/entityId)
+    (:required [:shoemaking-plant-scheduling-coordination/entityId :shoemaking-plant-scheduling-coordination/taskDescription :shoemaking-plant-scheduling-coordination/machineId :shoemaking-plant-scheduling-coordination/estimatedDurationMinutes :shoemaking-plant-scheduling-coordination/completionTimestamp :shoemaking-plant-scheduling-coordination/isCompleted])
+    (:invariant "A ProductionSchedule cannot be locked unless its governorApprovalStatus is 'approved' and all covered crews have confirmed shiftStart.")
+    (:meaning "governor-gated-schedule"))
+
+  (class :shoemaking-plant-scheduling-coordination/SupplyChainOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:shoemaking-plant-scheduling-coordination/DomainGovernedArtifact])
+    (:primary-key :shoemaking-plant-scheduling-coordination/entityId)
+    (:required [:shoemaking-plant-scheduling-coordination/entityId :shoemaking-plant-scheduling-coordination/materialCategory :shoemaking-plant-scheduling-coordination/quantityOrdered :shoemaking-plant-scheduling-coordination/unitCost :shoemaking-plant-scheduling-coordination/expectedDelivery :shoemaking-plant-scheduling-coordination/isFulfilled])
+    (:invariant "A SupplyChainOrder must have expectedDelivery no later than 48 hours before the earliest scheduleWindowStart of any supporting schedule.")
+    (:meaning "logistics-continuity"))
+
+  (class :shoemaking-plant-scheduling-coordination/ProductionSchedule
+    (:extends [:kotoba/Resource])
+    (:implements [:shoemaking-plant-scheduling-coordination/DomainGovernedArtifact])
+    (:primary-key :shoemaking-plant-scheduling-coordination/entityId)
+    (:required [:shoemaking-plant-scheduling-coordination/entityId :shoemaking-plant-scheduling-coordination/scheduleWindowStart :shoemaking-plant-scheduling-coordination/scheduleWindowEnd :shoemaking-plant-scheduling-coordination/targetOutputUnits :shoemaking-plant-scheduling-coordination/governorApprovalStatus :shoemaking-plant-scheduling-coordination/isLocked])
+    (:invariant "A SafetyAuditLedger entry is immutable once written; no subsequent action may modify auditTimestamp, findingCount, or isCompliant.")
+    (:meaning "compliance-ledger"))
+
+  (class :shoemaking-plant-scheduling-coordination/SafetyAuditLedger
+    (:extends [:kotoba/Resource])
+    (:implements [:shoemaking-plant-scheduling-coordination/DomainGovernedArtifact])
+    (:primary-key :shoemaking-plant-scheduling-coordination/entityId)
+    (:required [:shoemaking-plant-scheduling-coordination/entityId :shoemaking-plant-scheduling-coordination/auditType :shoemaking-plant-scheduling-coordination/auditTimestamp :shoemaking-plant-scheduling-coordination/findingCount :shoemaking-plant-scheduling-coordination/isCompliant :shoemaking-plant-scheduling-coordination/auditorId])
+    (:invariant "A MachineTaskRecord cannot be marked isCompleted unless its assignedCrew is active and its machineId matches a registered machine in the pla")
+    (:meaning "operator-task-unit"))
+
+  (relation :shoemaking-plant-scheduling-coordination/crewAssignedTasks
+    (:from :shoemaking-plant-scheduling-coordination/ShoemakingCrew)
+    (:to :shoemaking-plant-scheduling-coordination/MachineTaskRecord)
+    (:foreign-key :shoemaking-plant-scheduling-coordination/entityId))
+
+  (relation :shoemaking-plant-scheduling-coordination/scheduleCoversCrew
+    (:from :shoemaking-plant-scheduling-coordination/ProductionSchedule)
+    (:to :shoemaking-plant-scheduling-coordination/ShoemakingCrew)
+    (:foreign-key :shoemaking-plant-scheduling-coordination/entityId))
+
+  (relation :shoemaking-plant-scheduling-coordination/scheduleRequiresOrders
+    (:from :shoemaking-plant-scheduling-coordination/ProductionSchedule)
+    (:to :shoemaking-plant-scheduling-coordination/SupplyChainOrder)
+    (:foreign-key :shoemaking-plant-scheduling-coordination/entityId))
+
+  (relation :shoemaking-plant-scheduling-coordination/taskAuditedByLedger
+    (:from :shoemaking-plant-scheduling-coordination/MachineTaskRecord)
+    (:to :shoemaking-plant-scheduling-coordination/SafetyAuditLedger)
+    (:foreign-key :shoemaking-plant-scheduling-coordination/entityId))
+
+  (relation :shoemaking-plant-scheduling-coordination/orderFulfillsTask
+    (:from :shoemaking-plant-scheduling-coordination/SupplyChainOrder)
+    (:to :shoemaking-plant-scheduling-coordination/MachineTaskRecord)
+    (:foreign-key :shoemaking-plant-scheduling-coordination/entityId))
+
+  (action :shoemaking-plant-scheduling-coordination/assign-crew-to-schedule
+    (:target :shoemaking-plant-scheduling-coordination/ProductionSchedule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assigns a ShoemakingCrew to a ProductionSchedule window, validating operator availability and line capacity."))
+
+  (action :shoemaking-plant-scheduling-coordination/complete-machine-task
+    (:target :shoemaking-plant-scheduling-coordination/MachineTaskRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a MachineTaskRecord as completed, recording the completion timestamp and triggering downstream schedule recalculation."))
+
+  (action :shoemaking-plant-scheduling-coordination/approve-schedule-governor
+    (:target :shoemaking-plant-scheduling-coordination/ProductionSchedule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submits a ProductionSchedule for governor approval; transitions governorApprovalStatus from pending to approved or rejected."))
+
+  (action :shoemaking-plant-scheduling-coordination/log-safety-audit
+    (:target :shoemaking-plant-scheduling-coordination/SafetyAuditLedger)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new SafetyAuditLedger entry for a machine task or crew, recording findings and compliance status."))
+
+  (action :shoemaking-plant-scheduling-coordination/fulfill-supply-order
+    (:target :shoemaking-plant-scheduling-coordination/SupplyChainOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a SupplyChainOrder as fulfilled upon material receipt, updating inventory and unblocking dependent tasks."))
+
+)

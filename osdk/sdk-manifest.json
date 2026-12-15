@@ -1,0 +1,82 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-815-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco8156",
+  "ontologySha256": "0ef8808b1aec4e9c58bc5849aa937d161bc5a69381097aaf33f3dadb3ec80c9f",
+  "ontologyMetadataSha256": "ac7e0dbb5a93b924a9ff1de0f080cb199afbb6afc8305514b7f7f73b87b3203a",
+  "sdkTreeSha256": "fdc8bb00b891ac84580095e2b3cd07aa312a7ebf5c00552125a118f251996c5f",
+  "fileCount": 18,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "d5749ae4c02d28f35ff2656ef1b04b874ec075aec812270ef8c06f0cb93b24f5"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "6bf9d24a28494ccb9978c72fe6c5629f8e803995df1e03792398055b7da54429"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "8279979a4989ff19076cac0569f915c4fc721fc53cad3ea708d008c138ef5b1e"
+    },
+    {
+      "path": "sdk/ontology/actions/approveScheduleGovernor.ts",
+      "sha256": "b425880329a224bb7ebe18c950bd45c26a9178297f58eadc65093f19421ab5bd"
+    },
+    {
+      "path": "sdk/ontology/actions/assignCrewToSchedule.ts",
+      "sha256": "50442fedc953cc36cb7cfb0b85f4173c9395e62bb6711b79a597cd63fb4933ae"
+    },
+    {
+      "path": "sdk/ontology/actions/completeMachineTask.ts",
+      "sha256": "d9d7f832cf9ab839b69804c6df218539f70a9080ec8c7c590ae799e3def9f35c"
+    },
+    {
+      "path": "sdk/ontology/actions/fulfillSupplyOrder.ts",
+      "sha256": "fedea2090a4adb653287f7d45268a9a3cba562b691e502bc7c0827e3c7678d93"
+    },
+    {
+      "path": "sdk/ontology/actions/logSafetyAudit.ts",
+      "sha256": "62f721739deafe6888330ecb4a258bbfb12042ab50e7367def2ee6a8f7e2528c"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "95138b1c7bc47df6b3e9c2d961cd66482eeaa0a53a5908b023764db564f930da"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "853ef0ef131f76f4f6baf93d29f12fc4f3a65e93a3f6904ecfb7b28a3a010bb1"
+    },
+    {
+      "path": "sdk/ontology/objects/MachineTaskRecord.ts",
+      "sha256": "137ccdc9ed67941412a151a293ae598910c0ae468f9f7d0dd4514876f9fbffd7"
+    },
+    {
+      "path": "sdk/ontology/objects/ProductionSchedule.ts",
+      "sha256": "e5b6caeecacf6cc9254709d90ef1fbebfd256b0191c30adeb5d1d6c7607f9060"
+    },
+    {
+      "path": "sdk/ontology/objects/SafetyAuditLedger.ts",
+      "sha256": "b59cfe304ea2e672339213c3eff658f4e692a802f46eee5b697a6b543c6412fc"
+    },
+    {
+      "path": "sdk/ontology/objects/ShoemakingCrew.ts",
+      "sha256": "0db2b73a2767adac3a0774ae84f0cfb5722a2d7866c1458363f005d0717220dd"
+    },
+    {
+      "path": "sdk/ontology/objects/SupplyChainOrder.ts",
+      "sha256": "675636243ba843d0e466bd10eb2ccfb761e8050d1ef42eb478a01011cb3b4bd7"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
