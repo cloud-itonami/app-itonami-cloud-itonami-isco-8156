@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MachineTaskRecord } from './MachineTaskRecord.js';
-import type { ProductionSchedule } from './ProductionSchedule.js';
+import type { Isco8156SchemeEntry } from './Isco8156SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,27 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ShoemakingCrew {
+export namespace Isco8156Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'crewName'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'lineCode'
-    | 'operatorCount'
-    | 'shiftStart'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly assignedTasks: MachineTaskRecord.ObjectSet;
-    readonly coveringSchedule: $SingleLinkAccessor<ProductionSchedule>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco8156SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -46,21 +52,9 @@ export namespace ShoemakingCrew {
     /**
      *   property status: active
      *
-     *   display name: 'CrewName'
-     */
-    readonly crewName: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -76,27 +70,39 @@ export namespace ShoemakingCrew {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LineCode'
+     *   display name: 'ReceiptId'
      */
-    readonly lineCode: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'OperatorCount'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly operatorCount: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShiftStart'
+     *   display name: 'RootCid'
      */
-    readonly shiftStart: $PropType['timestamp'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,38 +115,44 @@ export namespace ShoemakingCrew {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ShoemakingCrew, ShoemakingCrew.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco8156Receipt, Isco8156Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ShoemakingCrew.Props = keyof ShoemakingCrew.Props,
-  > = $Osdk.Instance<ShoemakingCrew, OPTIONS, K>;
+    K extends keyof Isco8156Receipt.Props = keyof Isco8156Receipt.Props,
+  > = $Osdk.Instance<Isco8156Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ShoemakingCrew.Props = keyof ShoemakingCrew.Props,
+    K extends keyof Isco8156Receipt.Props = keyof Isco8156Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ShoemakingCrew extends $ObjectTypeDefinition {
+export interface Isco8156Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ShoemakingCrew';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco8156Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ShoemakingCrew.ObjectSet;
-    props: ShoemakingCrew.Props;
-    linksType: ShoemakingCrew.Links;
-    strictProps: ShoemakingCrew.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'ShoemakingCrew';
-    description: 'A group of machine operators assigned to a production line within the footwear plant.';
-    displayName: 'Shoemaking Crew';
+    objectSet: Isco8156Receipt.ObjectSet;
+    props: Isco8156Receipt.Props;
+    linksType: Isco8156Receipt.Links;
+    strictProps: Isco8156Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco8156Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-8156.';
+    displayName: 'ISCO-8156 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,19 +160,24 @@ export interface ShoemakingCrew extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assignedTasks: $ObjectMetadata.Link<MachineTaskRecord, true>;
-      coveringSchedule: $ObjectMetadata.Link<ProductionSchedule, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco8156SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -170,21 +187,9 @@ export interface ShoemakingCrew extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CrewName'
-       */
-      crewName: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,27 +205,39 @@ export interface ShoemakingCrew extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LineCode'
+       *   display name: 'ReceiptId'
        */
-      lineCode: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperatorCount'
+       *   display name: 'RepositoryAnchorId'
        */
-      operatorCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShiftStart'
+       *   display name: 'RootCid'
        */
-      shiftStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,22 +250,28 @@ export interface ShoemakingCrew extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ShoemakingCrew';
+    rid: 'ri.Isco8156Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ShoemakingCrew = {
+export const Isco8156Receipt = {
   type: 'object',
-  apiName: 'ShoemakingCrew',
+  apiName: 'Isco8156Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ShoemakingCrew',
+    rid: 'ri.Isco8156Receipt',
   },
-} satisfies ShoemakingCrew & { internalDoNotUseMetadata: { rid: string } } as ShoemakingCrew;
+} satisfies Isco8156Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco8156Receipt;
